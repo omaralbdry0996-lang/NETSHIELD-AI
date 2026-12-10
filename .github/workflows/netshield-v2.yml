@@ -1,4 +1,4 @@
-name: Build NETSHIELD AI V2
+name: Build NETSHIELD AI Offline SIM V3
 on:
   workflow_dispatch:
   push:
@@ -20,14 +20,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Verify Gradle
-        run: gradle --version
       - name: Build debug APK
         run: gradle --no-daemon --stacktrace assembleDebug
       - name: Verify APK exists
         run: test -s app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: NETSHIELD-AI-V2-APK
+          name: NETSHIELD-OFFLINE-SIM-V3-APK
           path: netshield-v2/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
