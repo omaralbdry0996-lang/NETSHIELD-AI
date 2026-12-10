@@ -24,6 +24,20 @@ jobs:
           unzip -o NETSHIELD_AI_ANDROID_SOURCE.zip -d /tmp/ns
           cp -a /tmp/ns/NETSHIELD_AI_ANDROID/. .
 
+      - name: Fix JVM targets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle")
+          s = p.read_text()
+          s = s.replace("VERSION_1_8", "VERSION_17")
+          if "kotlinOptions" not in s:
+              s = s.replace("android {", "android {\n    kotlinOptions { jvmTarget = '17' }", 1)
+          else:
+              s = s.replace("jvmTarget = '1.8'", "jvmTarget = '17'")
+          p.write_text(s)
+          PY
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
